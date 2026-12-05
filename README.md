@@ -7,7 +7,7 @@ An end-to-end supervised machine learning pipeline that predicts **climate sensi
 ## 1. Problem Statement & Objective
 Understanding which regions, farms, or entities are sensitive to climate variability enables proactive resource allocation, risk mitigation, and targeted agricultural adaptation.
 
-* **Objective:** Train and validate a binary classification model to predict `is_climate_sensitive` (`0` = Not Climate Sensitive, `1` = Climate Sensitive) across `[N]` training records.
+* **Objective:** Train and validate a binary classification model to predict `is_climate_sensitive` (`0` = Not Climate Sensitive, `1` = Climate Sensitive) across `3146` training records.
 * **Key Focus:** Establishing a leak-free preprocessing pipeline (`OneHotEncoder` and `MinMaxScaler` fitted strictly within cross-validation splits) and benchmarking multiple model families using **ROC-AUC** and **F1 Score**.
 
 ---
@@ -26,8 +26,8 @@ Multiple distinct classification algorithms were benchmarked on the exact same 5
 | Rank | Model | Mean Validation ROC-AUC | Mean Validation F1 |
 | :---: | :--- | :---: | :---: |
 | **1** | **`GradientBoostingClassifier` (`max_depth=3`, `random_state=42`)** | **0.7710** | **0.8094** |
-| **2** | `[Runner-Up Model, e.g., RandomForestClassifier]` | `[0.XXXX]` | `[0.XXXX]` |
-| **3** | `[Baseline Model, e.g., LogisticRegression]` | `[0.XXXX]` | `[0.XXXX]` |
+| **2** | `[RandomForestClassifier]` | `0.7581` | `0.8024` |
+| **3** | `Baseline Model(Dummy_Random` | `0.5000` | `0.5617` |
 
 ### Key Takeaways
 * **Winning Algorithm (`GradientBoostingClassifier`):** Shallow boosted trees (`max_depth=3`) achieved the strongest balance between ranking discrimination (**`0.7710` ROC-AUC**) and classification precision/recall (**`0.8094` F1 Score**) without overfitting.
